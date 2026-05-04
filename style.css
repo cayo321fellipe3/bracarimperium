@@ -1,0 +1,111 @@
+:root {
+    --gold: #c5a059;
+    --dark: #0a0a0a;
+    --gray: #1a1a1a;
+    --white: #ffffff;
+    --transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--dark);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Background & Vignette */
+#vignette {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.8) 100%);
+    pointer-events: none; z-index: 1;
+}
+
+/* Loader */
+#loader {
+    position: fixed; inset: 0; background: #000; z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+}
+.logo-loader { font-family: 'Syncopate'; font-weight: 700; font-size: 2rem; letter-spacing: 10px; }
+.line-loader { width: 100px; height: 1px; background: var(--gold); margin-top: 10px; animation: expand 1.5s infinite; }
+
+@keyframes expand { 0% { width: 0; } 100% { width: 100%; opacity: 0; } }
+
+/* Nav Bar */
+.nav-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 30px 6%; position: fixed; width: 100%; z-index: 1000;
+}
+.logo { font-family: 'Syncopate'; font-weight: 700; letter-spacing: 5px; }
+.logo span { font-weight: 400; color: var(--gold); }
+.btn-auth {
+    background: transparent; border: 1px solid var(--gold); color: var(--gold);
+    padding: 10px 25px; cursor: pointer; transition: var(--transition);
+}
+.btn-auth:hover { background: var(--gold); color: #000; }
+
+/* WhatsApp Concierge */
+.wpp-concierge {
+    position: fixed; bottom: 40px; left: 40px; z-index: 1000;
+    display: flex; align-items: center; text-decoration: none; color: #fff;
+}
+.wpp-icon {
+    width: 60px; height: 60px; background: #25d366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+.wpp-label {
+    background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+    padding: 8px 20px; border-radius: 0 20px 20px 0; margin-left: -10px;
+    font-size: 0.8rem; font-weight: 600; opacity: 0; transform: translateX(-20px);
+    transition: var(--transition);
+}
+.wpp-concierge:hover .wpp-label { opacity: 1; transform: translateX(0); }
+
+/* Hero */
+.hero {
+    height: 100vh; display: flex; align-items: center; padding: 0 6%;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=2070') no-repeat center center/cover;
+}
+.hero h1 { font-family: 'Syncopate'; font-size: 4.5vw; line-height: 1.1; }
+.gold-text { color: var(--gold); }
+
+/* Inventory Grid */
+.inventory { padding: 100px 6%; }
+.inventory-header { border-bottom: 1px solid #333; margin-bottom: 50px; padding-bottom: 20px; }
+.car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 40px; }
+
+.car-card {
+    background: var(--gray); border-radius: 4px; overflow: hidden;
+    transition: var(--transition); border: 1px solid transparent;
+}
+.car-card:hover { transform: translateY(-10px); border-color: var(--gold); }
+.car-img-box { height: 280px; overflow: hidden; position: relative; }
+.car-img-box img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+.car-card:hover img { transform: scale(1.1); }
+.car-info { padding: 30px; }
+.car-info h3 { font-family: 'Syncopate'; font-size: 1.2rem; margin-bottom: 10px; }
+.car-price { color: var(--gold); font-size: 1.5rem; font-weight: 700; }
+
+/* Modal */
+.modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 2000;
+    display: none; align-items: center; justify-content: center;
+}
+.modal-card {
+    background: #111; width: 90%; max-width: 600px; padding: 50px;
+    border: 1px solid var(--gold); position: relative;
+}
+.close-btn { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer; }
+.modal-body input, .modal-body select {
+    width: 100%; background: #000; border: 1px solid #333; padding: 15px; color: #fff; margin-bottom: 20px;
+}
+.btn-gold { width: 100%; padding: 20px; background: var(--gold); border: none; font-weight: 700; cursor: pointer; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .car-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.5rem; }
+}

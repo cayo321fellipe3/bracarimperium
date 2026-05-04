@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRACAR IMPERIUM | Private Collection</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Loader Elegante -->
+    <div id="loader">
+        <div class="loader-content">
+            <span class="logo-loader">BRACAR</span>
+            <div class="line-loader"></div>
+        </div>
+    </div>
+
+    <!-- Background Interativo -->
+    <div id="vignette"></div>
+
+    <!-- Navegação -->
+    <nav class="nav-bar">
+        <div class="logo">BRACAR<span>IMPERIUM</span></div>
+        <div class="nav-links">
+            <a href="#collection">Coleção</a>
+            <button class="btn-auth" onclick="openAuth()">Acesso VIP</button>
+        </div>
+    </nav>
+
+    <!-- Botão WhatsApp Concierge -->
+    <a href="https://wa.me/5511999999999" class="wpp-concierge" target="_blank">
+        <div class="wpp-icon">
+            <i class="fab fa-whatsapp"></i>
+        </div>
+        <span class="wpp-label">Atendimento Exclusivo</span>
+    </a>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-text">
+            <h1 class="reveal">O ÁPICE DO<br><span class="gold-text">AUTOMOTIVISMO</span></h1>
+            <p>Curadoria exclusiva de exemplares únicos no mundo.</p>
+            <div class="scroll-indicator"></div>
+        </div>
+    </header>
+
+    <!-- Seção de Estoque -->
+    <section id="collection" class="inventory">
+        <div class="inventory-header">
+            <h2>Disponíveis para Aquisição</h2>
+            <div class="filter-bar">
+                <span>Total: 20 Máquinas</span>
+            </div>
+        </div>
+        
+        <div class="car-grid" id="car-container">
+            <!-- Injetado por JS -->
+        </div>
+    </section>
+
+    <!-- Modal de Checkout/Cadastro -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-card">
+            <button class="close-btn" onclick="closeAuth()">&times;</button>
+            <div class="modal-body">
+                <div class="modal-info">
+                    <h3>Inicie seu Legado</h3>
+                    <p>Preencha os dados para que um de nossos especialistas entre em contato em até 15 minutos.</p>
+                </div>
+                <form id="checkout-form">
+                    <div class="input-row">
+                        <input type="text" placeholder="Nome Completo" required>
+                        <input type="email" placeholder="E-mail" required>
+                    </div>
+                    <input type="tel" placeholder="WhatsApp Internacional" required>
+                    <select>
+                        <option>Interesse: Compra Imediata</option>
+                        <option>Interesse: Encomenda Personalizada</option>
+                        <option>Interesse: Blindagem de Fábrica</option>
+                    </select>
+                    <button type="submit" class="btn-gold">Confirmar Intenção de Compra</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
